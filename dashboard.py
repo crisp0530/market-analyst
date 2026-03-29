@@ -117,13 +117,13 @@ pio.templates.default = "dark_terminal"
 
 def load_data():
     """加载缓存数据并计算全部指标"""
-    from src.utils.cache import DataCache
-    from src.processors.strength_calculator import StrengthCalculator
-    from src.processors.anomaly_detector import AnomalyDetector
-    from src.processors.quant_metrics import QuantMetrics
-    from src.processors.cycle_analyzer import CycleAnalyzer
-    from src.processors.signal_generator import SignalGenerator
-    from src.processors.fear_score_calculator import FearScoreCalculator
+    from market_analyst.utils.cache import DataCache
+    from market_analyst.processors.strength_calculator import StrengthCalculator
+    from market_analyst.processors.anomaly_detector import AnomalyDetector
+    from market_analyst.processors.quant_metrics import QuantMetrics
+    from market_analyst.processors.cycle_analyzer import CycleAnalyzer
+    from market_analyst.processors.signal_generator import SignalGenerator
+    from market_analyst.processors.fear_score_calculator import FearScoreCalculator
 
     base_dir = Path(__file__).parent
     config = yaml.safe_load(open(base_dir / "config" / "config.yaml", encoding="utf-8"))
@@ -143,9 +143,9 @@ def load_data():
 
         with _st.spinner("首次加载，正在采集市场数据（约2-3分钟）..."):
             try:
-                from src.collectors.us_etf_collector import USETFCollector
-                from src.collectors.cn_etf_collector import CNETFCollector
-                from src.collectors.global_index_collector import GlobalIndexCollector
+                from market_analyst.collectors.us_etf_collector import USETFCollector
+                from market_analyst.collectors.cn_etf_collector import CNETFCollector
+                from market_analyst.collectors.global_index_collector import GlobalIndexCollector
 
                 universe = yaml.safe_load(
                     open(base_dir / "config" / "etf_universe.yaml", encoding="utf-8")
@@ -222,7 +222,7 @@ def load_data():
 
     # TradingView 指标
     try:
-        from src.collectors.tv_indicator_collector import TVIndicatorCollector
+        from market_analyst.collectors.tv_indicator_collector import TVIndicatorCollector
         tv = TVIndicatorCollector(config)
         strength_df = tv.collect_for_extremes(strength_df)
     except Exception as e:
@@ -230,7 +230,7 @@ def load_data():
 
     # 盘前数据
     try:
-        from src.collectors.premarket_collector import PremarketCollector
+        from market_analyst.collectors.premarket_collector import PremarketCollector
         pm = PremarketCollector(config)
         strength_df = pm.collect(strength_df)
     except Exception as e:
@@ -253,7 +253,7 @@ def load_data():
     # 板块扫描
     stock_picks = {}
     try:
-        from src.collectors.sector_scanner import SectorScanner
+        from market_analyst.collectors.sector_scanner import SectorScanner
         scanner = SectorScanner(config)
         stock_picks = scanner.scan(strength_df)
     except Exception as e:
@@ -1397,7 +1397,7 @@ with tab9:
                 st.plotly_chart(fig, use_container_width=True)
 
             with col2:
-                from src.processors.quant_metrics import QuantMetrics
+                from market_analyst.processors.quant_metrics import QuantMetrics
                 wi = QuantMetrics.compute_wealth_index(raw_df, sel_sym)
                 if not wi.empty:
                     fig = go.Figure()

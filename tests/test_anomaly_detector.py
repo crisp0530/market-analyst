@@ -4,8 +4,8 @@ import pandas as pd
 import numpy as np
 import pytest
 
-from src.processors.strength_calculator import StrengthCalculator
-from src.processors.anomaly_detector import AnomalyDetector
+from market_analyst.processors.strength_calculator import StrengthCalculator
+from market_analyst.processors.anomaly_detector import AnomalyDetector
 
 
 @pytest.fixture

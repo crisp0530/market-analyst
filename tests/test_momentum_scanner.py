@@ -20,13 +20,13 @@ def default_config():
 
 class TestMomentumScanner:
     def test_disabled_returns_empty(self):
-        from src.processors.momentum_scanner import MomentumScanner
+        from market_analyst.processors.momentum_scanner import MomentumScanner
         scanner = MomentumScanner({"momentum_scan": {"enabled": False}})
         result = scanner.scan()
         assert result == {"us_momentum": [], "cn_momentum": []}
 
     def test_scan_returns_correct_structure(self, default_config):
-        from src.processors.momentum_scanner import MomentumScanner
+        from market_analyst.processors.momentum_scanner import MomentumScanner
 
         # Mock tvscreener to return a fake DataFrame
         mock_df = pd.DataFrame({
@@ -72,7 +72,7 @@ class TestMomentumScanner:
         assert item["perf_5d"] > 15
 
     def test_trigger_classification(self, default_config):
-        from src.processors.momentum_scanner import MomentumScanner
+        from market_analyst.processors.momentum_scanner import MomentumScanner
         scanner = MomentumScanner(default_config)
 
         assert scanner._classify_trigger(20.0, 10.0) == "5d"

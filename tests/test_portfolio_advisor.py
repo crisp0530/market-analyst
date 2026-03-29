@@ -38,13 +38,13 @@ def mock_price_data():
 
 class TestPortfolioAdvisor:
     def test_no_portfolio_file_returns_empty(self, tmp_path):
-        from src.processors.portfolio_advisor import PortfolioAdvisor
+        from market_analyst.processors.portfolio_advisor import PortfolioAdvisor
         advisor = PortfolioAdvisor(str(tmp_path / "nonexistent.yaml"), {})
         result = advisor.analyze()
         assert result == {"items": [], "advice_text": ""}
 
     def test_status_classification(self, sample_portfolio):
-        from src.processors.portfolio_advisor import PortfolioAdvisor
+        from market_analyst.processors.portfolio_advisor import PortfolioAdvisor
         advisor = PortfolioAdvisor.__new__(PortfolioAdvisor)
         advisor.proximity_threshold = 4
 
@@ -58,7 +58,7 @@ class TestPortfolioAdvisor:
         assert advisor._classify_status(400, None) == "holding"
 
     def test_signal_strength(self, sample_portfolio):
-        from src.processors.portfolio_advisor import PortfolioAdvisor
+        from market_analyst.processors.portfolio_advisor import PortfolioAdvisor
         advisor = PortfolioAdvisor.__new__(PortfolioAdvisor)
         advisor.proximity_threshold = 4
 
@@ -67,7 +67,7 @@ class TestPortfolioAdvisor:
         assert advisor._signal_strength(190, 170) == "weak"     # far away
 
     def test_compute_metrics_structure(self, sample_portfolio, mock_price_data):
-        from src.processors.portfolio_advisor import PortfolioAdvisor
+        from market_analyst.processors.portfolio_advisor import PortfolioAdvisor
 
         advisor = PortfolioAdvisor.__new__(PortfolioAdvisor)
         advisor.portfolio = sample_portfolio

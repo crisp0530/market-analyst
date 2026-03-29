@@ -4,7 +4,7 @@ import pandas as pd
 import numpy as np
 import pytest
 
-from src.processors.strength_calculator import StrengthCalculator
+from market_analyst.processors.strength_calculator import StrengthCalculator
 
 
 class TestStrengthCalculator:
